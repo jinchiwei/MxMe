@@ -82,7 +82,7 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
           <h1 className="text-4xl font-bold tracking-tight">MxMe</h1>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-muted">
             Personal health trials, powered by you.
           </p>
         </div>
@@ -98,11 +98,11 @@ export default function LoginPage() {
             </button>
             <button
               onClick={() => setMode("login")}
-              className="w-full py-3 px-4 rounded-lg border border-gray-300 font-medium hover:bg-gray-50 transition"
+              className="w-full py-3 px-4 rounded-lg border border-border-dim font-medium hover:bg-surface-dim transition"
             >
               I have a username
             </button>
-            <p className="text-xs text-center text-gray-400 mt-6">
+            <p className="text-xs text-center text-muted mt-6">
               MxMe is for personal tracking only. Not medical advice.
               <br />
               Consult a healthcare provider before making treatment decisions.
@@ -150,7 +150,7 @@ export default function LoginPage() {
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="e.g. swift-falcon-4821"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-border-dim rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
                 onKeyDown={(e) => e.key === "Enter" && handleLogin()}
               />
             </div>
@@ -169,7 +169,7 @@ export default function LoginPage() {
                 setMode("welcome");
                 setError("");
               }}
-              className="w-full py-2 text-sm text-gray-500 hover:text-gray-700"
+              className="w-full py-2 text-sm text-muted hover:text-foreground"
             >
               Back
             </button>

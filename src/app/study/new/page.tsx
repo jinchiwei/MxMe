@@ -102,7 +102,7 @@ export default function NewStudyPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b bg-white">
+      <header className="border-b bg-surface">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
@@ -112,7 +112,7 @@ export default function NewStudyPage() {
           </button>
           <button
             onClick={() => router.back()}
-            className="text-sm text-gray-500 hover:text-gray-700"
+            className="text-sm text-muted hover:text-foreground"
           >
             Cancel
           </button>
@@ -132,7 +132,7 @@ export default function NewStudyPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder='e.g. "Does BPC-157 reduce my joint pain?"'
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-border-dim rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
             />
           </div>
 
@@ -145,7 +145,7 @@ export default function NewStudyPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What are you testing and why?"
               rows={2}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-border-dim rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
             />
           </div>
 
@@ -159,7 +159,7 @@ export default function NewStudyPage() {
                   className={`px-3 py-1.5 rounded-full text-sm border transition ${
                     isSelected(field)
                       ? "bg-bv-100 border-bv-300 text-bv-800"
-                      : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
+                      : "bg-surface border-border text-muted hover:border-border-dim"
                   }`}
                 >
                   {isSelected(field) ? "✓ " : ""}
@@ -180,7 +180,7 @@ export default function NewStudyPage() {
                   className={`px-3 py-1.5 rounded-full text-sm border transition ${
                     isSelected(field)
                       ? "bg-bv-100 border-bv-300 text-bv-800"
-                      : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
+                      : "bg-surface border-border text-muted hover:border-border-dim"
                   }`}
                 >
                   {isSelected(field) ? "✓ " : ""}
@@ -195,21 +195,21 @@ export default function NewStudyPage() {
             <h3 className="font-semibold mb-3">Add custom field</h3>
             <div className="flex flex-wrap gap-2 items-end">
               <div className="flex-1 min-w-[150px]">
-                <label className="block text-xs text-gray-500 mb-1">Name</label>
+                <label className="block text-xs text-muted mb-1">Name</label>
                 <input
                   type="text"
                   value={customFieldName}
                   onChange={(e) => setCustomFieldName(e.target.value)}
                   placeholder="e.g. HbA1c"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-border-dim rounded-lg text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">Type</label>
+                <label className="block text-xs text-muted mb-1">Type</label>
                 <select
                   value={customFieldType}
                   onChange={(e) => setCustomFieldType(e.target.value as FieldType)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="px-3 py-2 border border-border-dim rounded-lg text-sm"
                 >
                   <option value="float">Number</option>
                   <option value="boolean">Yes / No</option>
@@ -217,30 +217,30 @@ export default function NewStudyPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">Category</label>
+                <label className="block text-xs text-muted mb-1">Category</label>
                 <select
                   value={customFieldCategory}
                   onChange={(e) => setCustomFieldCategory(e.target.value as FieldCategory)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="px-3 py-2 border border-border-dim rounded-lg text-sm"
                 >
                   <option value="health">Health</option>
                   <option value="medication">Medication</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">Unit</label>
+                <label className="block text-xs text-muted mb-1">Unit</label>
                 <input
                   type="text"
                   value={customFieldUnit}
                   onChange={(e) => setCustomFieldUnit(e.target.value)}
                   placeholder="mg/dL"
-                  className="w-20 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-20 px-3 py-2 border border-border-dim rounded-lg text-sm"
                 />
               </div>
               <button
                 onClick={addCustomField}
                 disabled={!customFieldName.trim()}
-                className="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-sm hover:bg-gray-200 transition disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-surface-dim text-foreground text-sm hover:bg-border transition disabled:opacity-50"
               >
                 Add
               </button>

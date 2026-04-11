@@ -59,7 +59,7 @@ export default function GettingStartedPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b bg-white">
+      <header className="border-b bg-surface">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
@@ -69,7 +69,7 @@ export default function GettingStartedPage() {
           </button>
           <button
             onClick={() => router.back()}
-            className="text-sm text-gray-500 hover:text-gray-700"
+            className="text-sm text-muted hover:text-foreground"
           >
             Back
           </button>
@@ -78,7 +78,7 @@ export default function GettingStartedPage() {
 
       <main className="max-w-3xl mx-auto px-4 py-8 flex-1">
         <h2 className="text-3xl font-bold mb-2">Getting Started</h2>
-        <p className="text-gray-500 mb-8">
+        <p className="text-muted mb-8">
           How to run a proper self-experiment in 5 steps.
         </p>
 
@@ -86,14 +86,14 @@ export default function GettingStartedPage() {
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="flex gap-4 p-4 rounded-xl border border-gray-200 bg-white"
+              className="flex gap-4 p-4 rounded-xl border border-border bg-surface"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-bv-100 text-bv-700 flex items-center justify-center font-bold text-lg">
                 {step.number}
               </div>
               <div>
                 <h3 className="font-semibold text-lg">{step.title}</h3>
-                <p className="text-gray-500 mt-1">{step.description}</p>
+                <p className="text-muted mt-1">{step.description}</p>
               </div>
             </div>
           ))}
@@ -104,10 +104,10 @@ export default function GettingStartedPage() {
           {TIPS.map((tip) => (
             <div
               key={tip.title}
-              className="p-4 rounded-xl border border-gray-200 bg-white"
+              className="p-4 rounded-xl border border-border bg-surface"
             >
               <h4 className="font-semibold">{tip.title}</h4>
-              <p className="text-sm text-gray-500 mt-1">{tip.text}</p>
+              <p className="text-sm text-muted mt-1">{tip.text}</p>
             </div>
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function GettingStartedPage() {
       </main>
 
       <footer className="border-t py-4">
-        <p className="text-xs text-center text-gray-400">
+        <p className="text-xs text-center text-muted">
           MxMe is for personal tracking only. Not medical advice. Consult a
           healthcare provider before making treatment decisions.
         </p>

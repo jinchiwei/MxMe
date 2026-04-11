@@ -3,6 +3,11 @@
 :root {
   --background: #fafafa;
   --foreground: #171717;
+  --surface: #ffffff;
+  --surface-dim: #f5f5f5;
+  --border: #e5e5e5;
+  --border-dim: #d4d4d4;
+  --muted: #a3a3a3;
   --accent: #40E0D0;
   --accent-dark: #2fb8aa;
   --accent-light: #e0faf7;
@@ -14,6 +19,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-border: var(--border);
+  --color-border-dim: var(--border-dim);
+  --color-muted: var(--muted);
   --color-brand-50: #edfcfa;
   --color-brand-100: #c7f5ef;
   --color-brand-200: #80e6d8;
@@ -53,6 +63,11 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --surface: #1a1a1a;
+    --surface-dim: #141414;
+    --border: #2e2e2e;
+    --border-dim: #3a3a3a;
+    --muted: #737373;
     --accent: #40E0D0;
     --accent-dark: #2fb8aa;
     --accent-light: #0d2f2b;

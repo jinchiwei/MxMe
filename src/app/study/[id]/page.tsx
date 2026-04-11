@@ -130,7 +130,7 @@ export default function StudyPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-gray-400">Loading study...</div>
+        <div className="animate-pulse text-muted">Loading study...</div>
       </div>
     );
   }
@@ -142,7 +142,7 @@ export default function StudyPage() {
 
   const verdictColors: Record<string, { bg: string; text: string; border: string }> = {
     likely_helping: { bg: "bg-brand-50", text: "text-brand-800", border: "border-brand-200" },
-    no_signal: { bg: "bg-gray-50", text: "text-gray-800", border: "border-gray-200" },
+    no_signal: { bg: "bg-surface-dim", text: "text-foreground", border: "border-border" },
     likely_not_helping: { bg: "bg-dpink-50", text: "text-dpink-800", border: "border-dpink-200" },
   };
 
@@ -154,7 +154,7 @@ export default function StudyPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b bg-white">
+      <header className="border-b bg-surface">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
@@ -201,16 +201,16 @@ export default function StudyPage() {
             </span>
           </div>
           {study.description && (
-            <p className="text-gray-500">{study.description}</p>
+            <p className="text-muted">{study.description}</p>
           )}
-          <div className="mt-2 flex gap-4 text-sm text-gray-400">
+          <div className="mt-2 flex gap-4 text-sm text-muted">
             <span>Baseline: {baselineCount} entries</span>
             <span>Intervention: {interventionCount} entries</span>
           </div>
         </div>
 
         {/* Phase indicator */}
-        <div className="mb-6 p-4 rounded-xl border border-gray-200 bg-white">
+        <div className="mb-6 p-4 rounded-xl border border-border bg-surface">
           <div className="flex items-center gap-4">
             <div
               className={`flex-1 h-2 rounded-full ${
@@ -219,16 +219,16 @@ export default function StudyPage() {
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "intervention" ? "bg-dpink-500" : "bg-gray-200"
+                study.status === "intervention" ? "bg-dpink-500" : "bg-border"
               }`}
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "complete" ? "bg-bv-500" : "bg-gray-200"
+                study.status === "complete" ? "bg-bv-500" : "bg-border"
               }`}
             />
           </div>
-          <div className="flex justify-between mt-2 text-xs text-gray-500">
+          <div className="flex justify-between mt-2 text-xs text-muted">
             <span>Baseline ({baselineCount} days)</span>
             <span>Intervention ({interventionCount} days)</span>
             <span>Complete</span>
@@ -248,13 +248,13 @@ export default function StudyPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">Verdict</p>
+                <p className="text-sm font-medium text-muted">Verdict</p>
                 <p className={`text-2xl font-bold ${verdictColors[verdict.result]?.text}`}>
                   {verdictLabels[verdict.result]}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-gray-400">Confidence</p>
+                <p className="text-xs text-muted">Confidence</p>
                 <p className="text-sm font-medium capitalize">
                   {verdict.confidence}
                 </p>
@@ -263,13 +263,13 @@ export default function StudyPage() {
             {verdict.details && (
               <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-500">Baseline avg ({verdict.details.outcome_field})</p>
+                  <p className="text-muted">Baseline avg ({verdict.details.outcome_field})</p>
                   <p className="font-medium">
                     {verdict.details.baseline_mean?.toFixed(2)} (n={verdict.details.baseline_n})
                   </p>
                 </div>
                 <div>
-                  <p className="text-gray-500">Intervention avg</p>
+                  <p className="text-muted">Intervention avg</p>
                   <p className="font-medium">
                     {verdict.details.intervention_mean?.toFixed(2)} (n={verdict.details.intervention_n})
                   </p>
@@ -279,8 +279,8 @@ export default function StudyPage() {
           </div>
         ) : (
           baselineCount > 0 && (
-            <div className="mb-6 p-4 rounded-xl border border-gray-200 bg-gray-50">
-              <p className="text-sm text-gray-500">
+            <div className="mb-6 p-4 rounded-xl border border-border bg-surface-dim">
+              <p className="text-sm text-muted">
                 Verdict available after {Math.max(0, 7 - baselineCount)} more
                 baseline days and 7 intervention days.
               </p>
@@ -303,12 +303,12 @@ export default function StudyPage() {
                 Log Today
               </button>
             ) : (
-              <div className="p-6 rounded-xl border border-bv-200 bg-white">
+              <div className="p-6 rounded-xl border border-bv-200 bg-surface">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold">Log Entry</h3>
                   <button
                     onClick={() => setShowForm(false)}
-                    className="text-sm text-gray-400 hover:text-gray-600"
+                    className="text-sm text-muted hover:text-foreground"
                   >
                     Cancel
                   </button>
@@ -320,7 +320,7 @@ export default function StudyPage() {
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                    className="px-3 py-2 border border-border-dim rounded-lg text-sm"
                   />
                 </div>
 
@@ -330,12 +330,12 @@ export default function StudyPage() {
                       <label className="block text-sm font-medium mb-1">
                         {field.name}
                         {field.unit ? (
-                          <span className="text-gray-400 font-normal">
+                          <span className="text-muted font-normal">
                             {" "}
                             ({field.unit})
                           </span>
                         ) : null}
-                        <span className="text-xs ml-2 text-gray-400">
+                        <span className="text-xs ml-2 text-muted">
                           [{field.category}]
                         </span>
                       </label>
@@ -351,7 +351,7 @@ export default function StudyPage() {
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === true
                                 ? "bg-bv-100 border-bv-300 text-bv-800"
-                                : "border-gray-200 hover:border-gray-400"
+                                : "border-border hover:border-border-dim"
                             }`}
                           >
                             Yes
@@ -366,7 +366,7 @@ export default function StudyPage() {
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === false
                                 ? "bg-bv-100 border-bv-300 text-bv-800"
-                                : "border-gray-200 hover:border-gray-400"
+                                : "border-border hover:border-border-dim"
                             }`}
                           >
                             No
@@ -383,7 +383,7 @@ export default function StudyPage() {
                               [field.name]: e.target.value ? parseFloat(e.target.value) : "",
                             }))
                           }
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                          className="w-full px-3 py-2 border border-border-dim rounded-lg text-sm"
                           placeholder={`Enter ${field.name.toLowerCase()}`}
                         />
                       ) : (
@@ -396,7 +396,7 @@ export default function StudyPage() {
                               [field.name]: e.target.value,
                             }))
                           }
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                          className="w-full px-3 py-2 border border-border-dim rounded-lg text-sm"
                           placeholder={`Enter ${field.name.toLowerCase()}`}
                         />
                       )}
@@ -422,8 +422,8 @@ export default function StudyPage() {
             Entries ({entries.length})
           </h3>
           {entries.length === 0 ? (
-            <div className="text-center py-10 border-2 border-dashed border-gray-200 rounded-xl">
-              <p className="text-gray-400">
+            <div className="text-center py-10 border-2 border-dashed border-border rounded-xl">
+              <p className="text-muted">
                 No entries yet. Start logging your daily data!
               </p>
             </div>
@@ -489,7 +489,7 @@ export default function StudyPage() {
       </main>
 
       <footer className="border-t py-4">
-        <p className="text-xs text-center text-gray-400">
+        <p className="text-xs text-center text-muted">
           MxMe is for personal tracking only. Not medical advice. Consult a
           healthcare provider before making treatment decisions.
         </p>
