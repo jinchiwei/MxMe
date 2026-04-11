@@ -17,6 +17,11 @@ import {
 import { computeVerdict } from "@/lib/stats";
 import type { Study, StudyField, Entry, Verdict } from "@/lib/types";
 
+function localDateString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export default function StudyPage() {
   const router = useRouter();
   const params = useParams();
@@ -28,7 +33,8 @@ export default function StudyPage() {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [formDate, setFormDate] = useState(new Date().toISOString().split("T")[0]);
+  const [formDate, setFormDate] = useState(localDateString());
+  const [formPhase, setFormPhase] = useState<"baseline" | "intervention">("baseline");
   const [formData, setFormData] = useState<Record<string, unknown>>({});
   const [saving, setSaving] = useState(false);
   const [confirmDeleteStudy, setConfirmDeleteStudy] = useState(false);
@@ -113,7 +119,7 @@ export default function StudyPage() {
   async function handleSaveEntry() {
     if (!study) return;
     setSaving(true);
-    await upsertEntry(studyId, formDate, formData, study.status as "baseline" | "intervention");
+    await upsertEntry(studyId, formDate, formData, formPhase);
     setShowForm(false);
     setFormData({});
     await loadData();
@@ -138,6 +144,7 @@ export default function StudyPage() {
 
   function openEditForm(entry: Entry) {
     setFormDate(entry.date);
+    setFormPhase(entry.phase);
     setFormData(entry.data);
     setShowForm(true);
   }
@@ -332,7 +339,8 @@ export default function StudyPage() {
             {!showForm ? (
               <button
                 onClick={() => {
-                  setFormDate(new Date().toISOString().split("T")[0]);
+                  setFormDate(localDateString());
+                  setFormPhase(study.status as "baseline" | "intervention");
                   setFormData({});
                   setShowForm(true);
                 }}
@@ -360,6 +368,32 @@ export default function StudyPage() {
                     onChange={(e) => setFormDate(e.target.value)}
                     className="px-3 py-2 border border-border-dim rounded-lg text-sm"
                   />
+                </div>
+
+                <div className="mb-4">
+                  <label className="block text-sm font-medium mb-1">Phase</label>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => setFormPhase("baseline")}
+                      className={`px-4 py-1.5 rounded-lg text-sm border transition ${
+                        formPhase === "baseline"
+                          ? "bg-bv-100 border-bv-300 text-bv-800 dark:bg-bv-800/40 dark:border-bv-600 dark:text-bv-200"
+                          : "border-gray-200 dark:border-gray-600 hover:border-gray-400"
+                      }`}
+                    >
+                      Baseline
+                    </button>
+                    <button
+                      onClick={() => setFormPhase("intervention")}
+                      className={`px-4 py-1.5 rounded-lg text-sm border transition ${
+                        formPhase === "intervention"
+                          ? "bg-dpink-100 border-dpink-300 text-dpink-800 dark:bg-dpink-800/40 dark:border-dpink-600 dark:text-dpink-200"
+                          : "border-gray-200 dark:border-gray-600 hover:border-gray-400"
+                      }`}
+                    >
+                      Intervention
+                    </button>
+                  </div>
                 </div>
 
                 <div className="space-y-3">
