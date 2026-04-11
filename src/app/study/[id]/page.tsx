@@ -339,9 +339,11 @@ export default function StudyPage() {
             {!showForm ? (
               <button
                 onClick={() => {
-                  setFormDate(localDateString());
+                  const today = localDateString();
+                  setFormDate(today);
                   setFormPhase(study.status as "baseline" | "intervention");
-                  setFormData({});
+                  const prev = entries.find((e) => e.date < today);
+                  setFormData(prev?.data ?? {});
                   setShowForm(true);
                 }}
                 className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition text-lg"
