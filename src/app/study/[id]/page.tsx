@@ -303,6 +303,11 @@ export default function StudyPage() {
                 <p className="text-sm font-medium">
                   {verdict.e_value?.toFixed(2) ?? "N/A"}
                 </p>
+                <p className="text-xs text-muted">
+                  {verdict.e_value >= 20
+                    ? `${verdict.confidence} confidence`
+                    : "of 20 needed"}
+                </p>
               </div>
             </div>
             {verdict.details && (
