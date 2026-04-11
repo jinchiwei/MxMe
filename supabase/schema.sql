@@ -18,6 +18,7 @@ create table if not exists public.studies (
   title text not null,
   description text default '' not null,
   status text check (status in ('baseline', 'intervention', 'complete')) default 'baseline' not null,
+  baseline_days integer default 14 not null,
   created_at timestamptz default now() not null,
   updated_at timestamptz default now() not null
 );
@@ -137,6 +138,16 @@ create policy "Users can create own entries"
 
 create policy "Users can update own entries"
   on public.entries for update
+  using (
+    exists (
+      select 1 from public.studies
+      where studies.id = entries.study_id
+      and studies.user_id = auth.uid()
+    )
+  );
+
+create policy "Users can delete own entries"
+  on public.entries for delete
   using (
     exists (
       select 1 from public.studies

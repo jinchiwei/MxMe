@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signUp, getSession, getProfile } from "@/lib/auth";
+import { signUp, usernameToCredentials } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
@@ -30,45 +30,18 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
 
-    // Try to sign in anonymously and find the profile by username
-    const session = await getSession();
-    if (session) {
-      const profile = await getProfile();
-      if (profile) {
-        router.push("/");
-        return;
-      }
-    }
+    const username = loginUsername.trim();
+    const { data, error: authError } = await supabase.auth.signInWithPassword(
+      usernameToCredentials(username)
+    );
 
-    // Look up user by username
-    const { data: profiles } = await supabase
-      .from("profiles")
-      .select("id")
-      .eq("username", loginUsername.trim())
-      .limit(1);
-
-    if (!profiles || profiles.length === 0) {
+    if (authError || !data.user) {
       setError("Username not found. Check your spelling or create a new account.");
       setLoading(false);
       return;
     }
 
-    // For anonymous auth, we can't "log in as" another anonymous user from the client.
-    // Store the username and redirect. In a production app, you'd use a proper auth flow.
-    localStorage.setItem("mxme_username", loginUsername.trim());
-
-    // Sign in anonymously and link to this profile
-    const { data, error: authError } = await supabase.auth.signInAnonymously();
-    if (authError || !data.user) {
-      setError("Authentication failed. Please try again.");
-      setLoading(false);
-      return;
-    }
-
-    await supabase
-      .from("profiles")
-      .upsert({ id: data.user.id, username: loginUsername.trim() });
-
+    localStorage.setItem("mxme_username", username);
     setLoading(false);
     router.push("/");
   }

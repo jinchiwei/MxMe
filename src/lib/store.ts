@@ -5,11 +5,12 @@ export async function createStudy(
   userId: string,
   title: string,
   description: string,
-  fields: Omit<StudyField, "id" | "study_id">[]
+  fields: Omit<StudyField, "id" | "study_id">[],
+  baselineDays?: number
 ): Promise<Study | null> {
   const { data: study, error } = await supabase
     .from("studies")
-    .insert({ user_id: userId, title, description, status: "baseline" })
+    .insert({ user_id: userId, title, description, status: "baseline", baseline_days: baselineDays ?? 14 })
     .select()
     .single();
 
@@ -128,6 +129,16 @@ export async function saveVerdict(verdict: Omit<Verdict, "id">): Promise<boolean
   const { error } = await supabase.from("verdicts").upsert(verdict, {
     onConflict: "study_id",
   });
+  return !error;
+}
+
+export async function deleteStudy(studyId: string): Promise<boolean> {
+  const { error } = await supabase.from("studies").delete().eq("id", studyId);
+  return !error;
+}
+
+export async function deleteEntry(entryId: string): Promise<boolean> {
+  const { error } = await supabase.from("entries").delete().eq("id", entryId);
   return !error;
 }
 

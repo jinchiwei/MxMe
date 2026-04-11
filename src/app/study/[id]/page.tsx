@@ -11,9 +11,16 @@ import {
   updateStudyStatus,
   getVerdict,
   saveVerdict,
+  deleteStudy,
+  deleteEntry,
 } from "@/lib/store";
 import { computeVerdict } from "@/lib/stats";
 import type { Study, StudyField, Entry, Verdict } from "@/lib/types";
+
+function localDateString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
 export default function StudyPage() {
   const router = useRouter();
@@ -26,9 +33,12 @@ export default function StudyPage() {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [formDate, setFormDate] = useState(new Date().toISOString().split("T")[0]);
+  const [formDate, setFormDate] = useState(localDateString());
+  const [formPhase, setFormPhase] = useState<"baseline" | "intervention">("baseline");
   const [formData, setFormData] = useState<Record<string, unknown>>({});
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteStudy, setConfirmDeleteStudy] = useState(false);
+  const [deletingEntryId, setDeletingEntryId] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     const session = await getSession();
@@ -109,7 +119,7 @@ export default function StudyPage() {
   async function handleSaveEntry() {
     if (!study) return;
     setSaving(true);
-    await upsertEntry(studyId, formDate, formData, study.status as "baseline" | "intervention");
+    await upsertEntry(studyId, formDate, formData, formPhase);
     setShowForm(false);
     setFormData({});
     await loadData();
@@ -121,8 +131,20 @@ export default function StudyPage() {
     await loadData();
   }
 
+  async function handleDeleteStudy() {
+    const ok = await deleteStudy(studyId);
+    if (ok) router.push("/");
+  }
+
+  async function handleDeleteEntry(entryId: string) {
+    await deleteEntry(entryId);
+    setDeletingEntryId(null);
+    await loadData();
+  }
+
   function openEditForm(entry: Entry) {
     setFormDate(entry.date);
+    setFormPhase(entry.phase);
     setFormData(entry.data);
     setShowForm(true);
   }
@@ -179,6 +201,29 @@ export default function StudyPage() {
                 Complete Study
               </button>
             )}
+            {confirmDeleteStudy ? (
+              <>
+                <button
+                  onClick={handleDeleteStudy}
+                  className="text-sm text-dpink-600 font-medium hover:text-dpink-700"
+                >
+                  Confirm delete
+                </button>
+                <button
+                  onClick={() => setConfirmDeleteStudy(false)}
+                  className="text-sm text-muted hover:text-foreground"
+                >
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => setConfirmDeleteStudy(true)}
+                className="text-sm text-muted hover:text-dpink-500 transition"
+              >
+                Delete study
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -214,12 +259,12 @@ export default function StudyPage() {
           <div className="flex items-center gap-4">
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "baseline" ? "bg-bv-300" : "bg-bv-100"
+                study.status === "baseline" && baselineCount === 0 ? "bg-bv-100" : "bg-bv-300"
               }`}
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "intervention" ? "bg-dpink-500" : "bg-border"
+                interventionCount > 0 ? "bg-dpink-500" : "bg-border"
               }`}
             />
             <div
@@ -233,9 +278,9 @@ export default function StudyPage() {
             <span>Intervention ({interventionCount} days)</span>
             <span>Complete</span>
           </div>
-          {study.status === "baseline" && baselineCount < 14 && (
+          {study.status === "baseline" && interventionCount === 0 && baselineCount < (study.baseline_days ?? 14) && (
             <p className="text-xs text-bv-500 mt-2">
-              {14 - baselineCount} more days recommended before starting
+              {(study.baseline_days ?? 14) - baselineCount} more days recommended before starting
               intervention (minimum: {Math.max(0, 7 - baselineCount)})
             </p>
           )}
@@ -254,9 +299,14 @@ export default function StudyPage() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-muted">Confidence</p>
-                <p className="text-sm font-medium capitalize">
-                  {verdict.confidence}
+                <p className="text-xs text-muted">E-value</p>
+                <p className="text-sm font-medium">
+                  {verdict.e_value?.toFixed(2) ?? "N/A"}
+                </p>
+                <p className="text-xs text-muted">
+                  {verdict.e_value >= 20
+                    ? `${verdict.confidence} confidence`
+                    : "of 20 needed"}
                 </p>
               </div>
             </div>
@@ -294,8 +344,11 @@ export default function StudyPage() {
             {!showForm ? (
               <button
                 onClick={() => {
-                  setFormDate(new Date().toISOString().split("T")[0]);
-                  setFormData({});
+                  const today = localDateString();
+                  setFormDate(today);
+                  setFormPhase(study.status as "baseline" | "intervention");
+                  const prev = entries.find((e) => e.date < today);
+                  setFormData(prev?.data ?? {});
                   setShowForm(true);
                 }}
                 className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition text-lg"
@@ -322,6 +375,32 @@ export default function StudyPage() {
                     onChange={(e) => setFormDate(e.target.value)}
                     className="px-3 py-2 border border-border-dim rounded-lg text-sm"
                   />
+                </div>
+
+                <div className="mb-4">
+                  <label className="block text-sm font-medium mb-1">Phase</label>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => setFormPhase("baseline")}
+                      className={`px-4 py-1.5 rounded-lg text-sm border transition ${
+                        formPhase === "baseline"
+                          ? "bg-bv-100 border-bv-300 text-bv-800"
+                          : "border-border hover:border-border-dim"
+                      }`}
+                    >
+                      Baseline
+                    </button>
+                    <button
+                      onClick={() => setFormPhase("intervention")}
+                      className={`px-4 py-1.5 rounded-lg text-sm border transition ${
+                        formPhase === "intervention"
+                          ? "bg-dpink-100 border-dpink-300 text-dpink-800"
+                          : "border-border hover:border-border-dim"
+                      }`}
+                    >
+                      Intervention
+                    </button>
+                  </div>
                 </div>
 
                 <div className="space-y-3">
@@ -431,7 +510,7 @@ export default function StudyPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b">
+                  <tr className="border-b border-border">
                     <th className="text-left py-2 pr-4 font-medium">Date</th>
                     <th className="text-left py-2 pr-4 font-medium">Phase</th>
                     {fields.map((f) => (
@@ -446,7 +525,7 @@ export default function StudyPage() {
                   {entries.map((entry) => (
                     <tr
                       key={entry.id}
-                      className={`border-b ${
+                      className={`border-b border-border-dim ${
                         entry.phase === "baseline"
                           ? "bg-bv-50/30"
                           : "bg-dpink-50/30"
@@ -468,16 +547,41 @@ export default function StudyPage() {
                         <td key={f.id} className="py-2 pr-4 font-mono">
                           {entry.data[f.name] !== undefined
                             ? String(entry.data[f.name])
-                            : "—"}
+                            : "\u2014"}
                         </td>
                       ))}
                       <td className="py-2 text-right">
-                        <button
-                          onClick={() => openEditForm(entry)}
-                          className="text-xs text-dpink-500 hover:text-dpink-600"
-                        >
-                          Edit
-                        </button>
+                        {deletingEntryId === entry.id ? (
+                          <span className="inline-flex gap-2">
+                            <button
+                              onClick={() => handleDeleteEntry(entry.id)}
+                              className="text-xs text-dpink-600 font-medium hover:text-dpink-700"
+                            >
+                              Confirm
+                            </button>
+                            <button
+                              onClick={() => setDeletingEntryId(null)}
+                              className="text-xs text-muted hover:text-foreground"
+                            >
+                              Cancel
+                            </button>
+                          </span>
+                        ) : (
+                          <span className="inline-flex gap-3">
+                            <button
+                              onClick={() => openEditForm(entry)}
+                              className="text-xs text-dpink-500 hover:text-dpink-600"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => setDeletingEntryId(entry.id)}
+                              className="text-xs text-muted hover:text-dpink-500 transition"
+                            >
+                              Delete
+                            </button>
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}
