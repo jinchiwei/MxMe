@@ -11,6 +11,8 @@ import {
   updateStudyStatus,
   getVerdict,
   saveVerdict,
+  deleteStudy,
+  deleteEntry,
 } from "@/lib/store";
 import { computeVerdict } from "@/lib/stats";
 import type { Study, StudyField, Entry, Verdict } from "@/lib/types";
@@ -29,6 +31,8 @@ export default function StudyPage() {
   const [formDate, setFormDate] = useState(new Date().toISOString().split("T")[0]);
   const [formData, setFormData] = useState<Record<string, unknown>>({});
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteStudy, setConfirmDeleteStudy] = useState(false);
+  const [deletingEntryId, setDeletingEntryId] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     const session = await getSession();
@@ -121,6 +125,17 @@ export default function StudyPage() {
     await loadData();
   }
 
+  async function handleDeleteStudy() {
+    const ok = await deleteStudy(studyId);
+    if (ok) router.push("/");
+  }
+
+  async function handleDeleteEntry(entryId: string) {
+    await deleteEntry(entryId);
+    setDeletingEntryId(null);
+    await loadData();
+  }
+
   function openEditForm(entry: Entry) {
     setFormDate(entry.date);
     setFormData(entry.data);
@@ -179,6 +194,29 @@ export default function StudyPage() {
                 Complete Study
               </button>
             )}
+            {confirmDeleteStudy ? (
+              <>
+                <button
+                  onClick={handleDeleteStudy}
+                  className="text-sm text-dpink-600 font-medium hover:text-dpink-700"
+                >
+                  Confirm delete
+                </button>
+                <button
+                  onClick={() => setConfirmDeleteStudy(false)}
+                  className="text-sm text-muted hover:text-foreground"
+                >
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => setConfirmDeleteStudy(true)}
+                className="text-sm text-muted hover:text-dpink-500 transition"
+              >
+                Delete study
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -233,9 +271,9 @@ export default function StudyPage() {
             <span>Intervention ({interventionCount} days)</span>
             <span>Complete</span>
           </div>
-          {study.status === "baseline" && baselineCount < 14 && (
+          {study.status === "baseline" && baselineCount < (study.baseline_days ?? 14) && (
             <p className="text-xs text-bv-500 mt-2">
-              {14 - baselineCount} more days recommended before starting
+              {(study.baseline_days ?? 14) - baselineCount} more days recommended before starting
               intervention (minimum: {Math.max(0, 7 - baselineCount)})
             </p>
           )}
@@ -254,9 +292,9 @@ export default function StudyPage() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-muted">Confidence</p>
-                <p className="text-sm font-medium capitalize">
-                  {verdict.confidence}
+                <p className="text-xs text-muted">E-value</p>
+                <p className="text-sm font-medium">
+                  {verdict.e_value?.toFixed(2) ?? "N/A"}
                 </p>
               </div>
             </div>
@@ -431,7 +469,7 @@ export default function StudyPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b">
+                  <tr className="border-b border-border">
                     <th className="text-left py-2 pr-4 font-medium">Date</th>
                     <th className="text-left py-2 pr-4 font-medium">Phase</th>
                     {fields.map((f) => (
@@ -446,7 +484,7 @@ export default function StudyPage() {
                   {entries.map((entry) => (
                     <tr
                       key={entry.id}
-                      className={`border-b ${
+                      className={`border-b border-border-dim ${
                         entry.phase === "baseline"
                           ? "bg-bv-50/30"
                           : "bg-dpink-50/30"
@@ -468,16 +506,41 @@ export default function StudyPage() {
                         <td key={f.id} className="py-2 pr-4 font-mono">
                           {entry.data[f.name] !== undefined
                             ? String(entry.data[f.name])
-                            : "—"}
+                            : "\u2014"}
                         </td>
                       ))}
                       <td className="py-2 text-right">
-                        <button
-                          onClick={() => openEditForm(entry)}
-                          className="text-xs text-dpink-500 hover:text-dpink-600"
-                        >
-                          Edit
-                        </button>
+                        {deletingEntryId === entry.id ? (
+                          <span className="inline-flex gap-2">
+                            <button
+                              onClick={() => handleDeleteEntry(entry.id)}
+                              className="text-xs text-dpink-600 font-medium hover:text-dpink-700"
+                            >
+                              Confirm
+                            </button>
+                            <button
+                              onClick={() => setDeletingEntryId(null)}
+                              className="text-xs text-muted hover:text-foreground"
+                            >
+                              Cancel
+                            </button>
+                          </span>
+                        ) : (
+                          <span className="inline-flex gap-3">
+                            <button
+                              onClick={() => openEditForm(entry)}
+                              className="text-xs text-dpink-500 hover:text-dpink-600"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => setDeletingEntryId(entry.id)}
+                              className="text-xs text-muted hover:text-dpink-500 transition"
+                            >
+                              Delete
+                            </button>
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}

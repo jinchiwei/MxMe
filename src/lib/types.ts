@@ -16,6 +16,7 @@ export interface Study {
   title: string;
   description: string;
   status: StudyStatus;
+  baseline_days?: number;
   created_at: string;
   updated_at: string;
 }

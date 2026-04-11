@@ -33,6 +33,7 @@ export default function NewStudyPage() {
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [baselineDays, setBaselineDays] = useState(14);
   const [selectedFields, setSelectedFields] = useState<FieldDef[]>([]);
   const [customFieldName, setCustomFieldName] = useState("");
   const [customFieldType, setCustomFieldType] = useState<FieldType>("float");
@@ -85,7 +86,8 @@ export default function NewStudyPage() {
       session.user.id,
       title.trim(),
       description.trim(),
-      selectedFields
+      selectedFields,
+      baselineDays
     );
 
     if (study) {
@@ -150,6 +152,22 @@ export default function NewStudyPage() {
           </div>
 
           <div>
+            <label className="block text-sm font-medium mb-1">
+              Baseline days
+            </label>
+            <p className="text-xs text-muted mb-2">
+              How many days to collect baseline data before starting the intervention. Minimum 7.
+            </p>
+            <input
+              type="number"
+              min={7}
+              value={baselineDays}
+              onChange={(e) => setBaselineDays(Math.max(7, parseInt(e.target.value) || 7))}
+              className="w-24 px-3 py-2 border border-border-dim rounded-lg text-sm"
+            />
+          </div>
+
+          <div>
             <h3 className="font-semibold mb-3">Medication fields</h3>
             <div className="flex flex-wrap gap-2">
               {MEDICATION_PRESETS.map((field) => (
@@ -162,7 +180,7 @@ export default function NewStudyPage() {
                       : "bg-surface border-border text-muted hover:border-border-dim"
                   }`}
                 >
-                  {isSelected(field) ? "✓ " : ""}
+                  {isSelected(field) ? "\u2713 " : ""}
                   {field.name}
                   {field.unit ? ` (${field.unit})` : ""}
                 </button>
@@ -183,7 +201,7 @@ export default function NewStudyPage() {
                       : "bg-surface border-border text-muted hover:border-border-dim"
                   }`}
                 >
-                  {isSelected(field) ? "✓ " : ""}
+                  {isSelected(field) ? "\u2713 " : ""}
                   {field.name}
                   {field.unit ? ` (${field.unit})` : ""}
                 </button>
