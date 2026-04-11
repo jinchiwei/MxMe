@@ -92,7 +92,7 @@ export default function LoginPage() {
             <button
               onClick={handleSignUp}
               disabled={loading}
-              className="w-full py-3 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
             >
               {loading ? "Creating account..." : "Get Started"}
             </button>
@@ -112,11 +112,11 @@ export default function LoginPage() {
 
         {mode === "signup" && (
           <div className="space-y-6">
-            <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
-              <p className="text-sm font-medium text-teal-800">
+            <div className="bg-brand-50 border border-brand-200 rounded-lg p-4">
+              <p className="text-sm font-medium text-brand-800">
                 Your username:
               </p>
-              <p className="text-2xl font-mono font-bold text-teal-900 mt-1">
+              <p className="text-2xl font-mono font-bold text-brand-900 mt-1">
                 {username}
               </p>
             </div>
@@ -128,7 +128,7 @@ export default function LoginPage() {
             </div>
             <button
               onClick={handleContinue}
-              className="w-full py-3 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition"
+              className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition"
             >
               I saved it. Let&apos;s go!
             </button>
@@ -150,7 +150,7 @@ export default function LoginPage() {
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="e.g. swift-falcon-4821"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                 onKeyDown={(e) => e.key === "Enter" && handleLogin()}
               />
             </div>
@@ -160,7 +160,7 @@ export default function LoginPage() {
             <button
               onClick={handleLogin}
               disabled={loading || !loginUsername.trim()}
-              className="w-full py-3 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
             >
               {loading ? "Logging in..." : "Log In"}
             </button>

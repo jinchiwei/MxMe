@@ -63,7 +63,7 @@ export default function GettingStartedPage() {
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-bold hover:text-teal-600 transition"
+            className="text-xl font-bold hover:text-brand-600 transition"
           >
             MxMe
           </button>
@@ -88,7 +88,7 @@ export default function GettingStartedPage() {
               key={step.number}
               className="flex gap-4 p-4 rounded-xl border border-gray-200 bg-white"
             >
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">
                 {step.number}
               </div>
               <div>
@@ -129,7 +129,7 @@ export default function GettingStartedPage() {
         <div className="text-center">
           <button
             onClick={() => router.push("/study/new")}
-            className="px-6 py-3 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition"
+            className="px-6 py-3 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition"
           >
             Start Your First Study
           </button>

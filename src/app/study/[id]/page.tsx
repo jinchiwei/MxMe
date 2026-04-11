@@ -159,7 +159,7 @@ export default function StudyPage() {
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-bold hover:text-teal-600 transition"
+            className="text-xl font-bold hover:text-brand-600 transition"
           >
             MxMe
           </button>
@@ -299,12 +299,12 @@ export default function StudyPage() {
                   setFormData({});
                   setShowForm(true);
                 }}
-                className="w-full py-3 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition text-lg"
+                className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition text-lg"
               >
                 Log Today
               </button>
             ) : (
-              <div className="p-6 rounded-xl border border-teal-200 bg-white">
+              <div className="p-6 rounded-xl border border-brand-200 bg-white">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold">Log Entry</h3>
                   <button
@@ -351,7 +351,7 @@ export default function StudyPage() {
                             }
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === true
-                                ? "bg-teal-100 border-teal-300 text-teal-800"
+                                ? "bg-brand-100 border-brand-300 text-brand-800"
                                 : "border-gray-200 hover:border-gray-400"
                             }`}
                           >
@@ -366,7 +366,7 @@ export default function StudyPage() {
                             }
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === false
-                                ? "bg-teal-100 border-teal-300 text-teal-800"
+                                ? "bg-brand-100 border-brand-300 text-brand-800"
                                 : "border-gray-200 hover:border-gray-400"
                             }`}
                           >
@@ -408,7 +408,7 @@ export default function StudyPage() {
                 <button
                   onClick={handleSaveEntry}
                   disabled={saving}
-                  className="w-full mt-4 py-2 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition disabled:opacity-50"
+                  className="w-full mt-4 py-2 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Entry"}
                 </button>
@@ -475,7 +475,7 @@ export default function StudyPage() {
                       <td className="py-2 text-right">
                         <button
                           onClick={() => openEditForm(entry)}
-                          className="text-xs text-teal-600 hover:text-teal-700"
+                          className="text-xs text-brand-600 hover:text-brand-700"
                         >
                           Edit
                         </button>

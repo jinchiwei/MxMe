@@ -106,7 +106,7 @@ export default function NewStudyPage() {
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-bold hover:text-teal-600 transition"
+            className="text-xl font-bold hover:text-brand-600 transition"
           >
             MxMe
           </button>
@@ -132,7 +132,7 @@ export default function NewStudyPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder='e.g. "Does BPC-157 reduce my joint pain?"'
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
             />
           </div>
 
@@ -145,7 +145,7 @@ export default function NewStudyPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What are you testing and why?"
               rows={2}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
             />
           </div>
 
@@ -158,7 +158,7 @@ export default function NewStudyPage() {
                   onClick={() => toggleField(field)}
                   className={`px-3 py-1.5 rounded-full text-sm border transition ${
                     isSelected(field)
-                      ? "bg-teal-100 border-teal-300 text-teal-800"
+                      ? "bg-brand-100 border-brand-300 text-brand-800"
                       : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
                   }`}
                 >
@@ -179,7 +179,7 @@ export default function NewStudyPage() {
                   onClick={() => toggleField(field)}
                   className={`px-3 py-1.5 rounded-full text-sm border transition ${
                     isSelected(field)
-                      ? "bg-teal-100 border-teal-300 text-teal-800"
+                      ? "bg-brand-100 border-brand-300 text-brand-800"
                       : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
                   }`}
                 >
@@ -256,11 +256,11 @@ export default function NewStudyPage() {
                 {selectedFields.map((field, i) => (
                   <span
                     key={`${field.category}-${field.name}-${i}`}
-                    className="px-3 py-1 rounded-full text-sm bg-teal-50 text-teal-700 border border-teal-200"
+                    className="px-3 py-1 rounded-full text-sm bg-brand-50 text-brand-700 border border-brand-200"
                   >
                     {field.name}
                     {field.unit ? ` (${field.unit})` : ""}
-                    <span className="text-xs ml-1 text-teal-500">
+                    <span className="text-xs ml-1 text-brand-500">
                       [{field.category}]
                     </span>
                   </span>
@@ -274,7 +274,7 @@ export default function NewStudyPage() {
           <button
             onClick={handleCreate}
             disabled={loading}
-            className="w-full py-3 px-4 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition disabled:opacity-50"
+            className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
           >
             {loading ? "Creating..." : "Create Study & Start Baseline"}
           </button>

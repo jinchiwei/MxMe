@@ -62,7 +62,7 @@ export default function LandingPage() {
             </span>
             <button
               onClick={() => router.push("/getting-started")}
-              className="text-sm text-teal-600 hover:text-teal-700"
+              className="text-sm text-brand-600 hover:text-brand-700"
             >
               Getting Started
             </button>
@@ -81,7 +81,7 @@ export default function LandingPage() {
           <h2 className="text-2xl font-bold">Your Studies</h2>
           <button
             onClick={() => router.push("/study/new")}
-            className="px-4 py-2 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition"
+            className="px-4 py-2 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition"
           >
             + New Study
           </button>
@@ -97,7 +97,7 @@ export default function LandingPage() {
             <div className="mt-4 flex gap-3 justify-center">
               <button
                 onClick={() => router.push("/study/new")}
-                className="px-4 py-2 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition"
+                className="px-4 py-2 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition"
               >
                 Start a Study
               </button>
@@ -115,7 +115,7 @@ export default function LandingPage() {
               <button
                 key={study.id}
                 onClick={() => router.push(`/study/${study.id}`)}
-                className="text-left p-4 rounded-xl border border-gray-200 hover:border-teal-300 hover:shadow-md transition bg-white"
+                className="text-left p-4 rounded-xl border border-gray-200 hover:border-brand-300 hover:shadow-md transition bg-white"
               >
                 <div className="flex items-start justify-between">
                   <h3 className="font-semibold truncate pr-2">{study.title}</h3>
