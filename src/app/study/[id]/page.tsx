@@ -259,12 +259,12 @@ export default function StudyPage() {
           <div className="flex items-center gap-4">
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "baseline" ? "bg-bv-300" : "bg-bv-100"
+                study.status === "baseline" && baselineCount === 0 ? "bg-bv-100" : "bg-bv-300"
               }`}
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "intervention" ? "bg-dpink-500" : "bg-border"
+                interventionCount > 0 ? "bg-dpink-500" : "bg-border"
               }`}
             />
             <div
@@ -278,7 +278,7 @@ export default function StudyPage() {
             <span>Intervention ({interventionCount} days)</span>
             <span>Complete</span>
           </div>
-          {study.status === "baseline" && baselineCount < (study.baseline_days ?? 14) && (
+          {study.status === "baseline" && interventionCount === 0 && baselineCount < (study.baseline_days ?? 14) && (
             <p className="text-xs text-bv-500 mt-2">
               {(study.baseline_days ?? 14) - baselineCount} more days recommended before starting
               intervention (minimum: {Math.max(0, 7 - baselineCount)})
@@ -379,8 +379,8 @@ export default function StudyPage() {
                       onClick={() => setFormPhase("baseline")}
                       className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                         formPhase === "baseline"
-                          ? "bg-bv-100 border-bv-300 text-bv-800 dark:bg-bv-800/40 dark:border-bv-600 dark:text-bv-200"
-                          : "border-gray-200 dark:border-gray-600 hover:border-gray-400"
+                          ? "bg-bv-100 border-bv-300 text-bv-800"
+                          : "border-border hover:border-border-dim"
                       }`}
                     >
                       Baseline
@@ -389,8 +389,8 @@ export default function StudyPage() {
                       onClick={() => setFormPhase("intervention")}
                       className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                         formPhase === "intervention"
-                          ? "bg-dpink-100 border-dpink-300 text-dpink-800 dark:bg-dpink-800/40 dark:border-dpink-600 dark:text-dpink-200"
-                          : "border-gray-200 dark:border-gray-600 hover:border-gray-400"
+                          ? "bg-dpink-100 border-dpink-300 text-dpink-800"
+                          : "border-border hover:border-border-dim"
                       }`}
                     >
                       Intervention

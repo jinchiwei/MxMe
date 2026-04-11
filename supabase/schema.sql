@@ -18,6 +18,7 @@ create table if not exists public.studies (
   title text not null,
   description text default '' not null,
   status text check (status in ('baseline', 'intervention', 'complete')) default 'baseline' not null,
+  baseline_days integer default 14 not null,
   created_at timestamptz default now() not null,
   updated_at timestamptz default now() not null
 );

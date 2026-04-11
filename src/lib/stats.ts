@@ -46,8 +46,9 @@ function onsETest(baselineValues: number[], interventionValues: number[]): numbe
   const mu0 = baselineValues.reduce((a, b) => a + b, 0) / n0;
 
   // Estimate scale from baseline for the initial betting bound
-  const baselineVar =
-    baselineValues.reduce((s, x) => s + (x - mu0) ** 2, 0) / (n0 - 1);
+  const baselineVar = n0 > 1
+    ? baselineValues.reduce((s, x) => s + (x - mu0) ** 2, 0) / (n0 - 1)
+    : 0;
   const baselineStd = Math.sqrt(baselineVar);
 
   // Initial bound on |Z_t|. Adaptive: expands if we see larger deviations.
@@ -88,14 +89,11 @@ function onsETest(baselineValues: number[], interventionValues: number[]): numbe
 export function computeVerdict(
   baselineValues: number[],
   interventionValues: number[],
-  _isBinary: boolean = false
+  _isBinary: boolean = false,
+  minBaseline: number = 7,
+  minIntervention: number = 7,
 ): StatsResult | null {
-  const MIN_DATA_POINTS = 7;
-
-  if (
-    baselineValues.length < MIN_DATA_POINTS ||
-    interventionValues.length < MIN_DATA_POINTS
-  ) {
+  if (baselineValues.length < minBaseline || interventionValues.length < minIntervention) {
     return null;
   }
 
