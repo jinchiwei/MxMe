@@ -10,21 +10,31 @@ const NOUNS = [
   "prism", "coral", "vapor", "ridge", "thorn", "fjord", "delta", "quartz", "orbit", "nexus",
 ];
 
+const SUFFIX_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
+
 export function generateUsername(): string {
   const adj = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
   const noun = NOUNS[Math.floor(Math.random() * NOUNS.length)];
   const num = Math.floor(Math.random() * 9000) + 1000;
-  return `${adj}-${noun}-${num}`;
+  const suffix = Array.from({ length: 6 }, () =>
+    SUFFIX_CHARS[Math.floor(Math.random() * SUFFIX_CHARS.length)]
+  ).join("");
+  return `${adj}-${noun}-${num}-${suffix}`;
+}
+
+export function usernameToCredentials(username: string) {
+  return { email: `${username}@example.com`, password: username };
 }
 
 export async function signUp(): Promise<{ username: string; userId: string } | null> {
-  const { data, error } = await supabase.auth.signInAnonymously();
-  if (error || !data.user) {
-    console.error("Signup error:", error);
+  const username = generateUsername();
+  const { email, password } = usernameToCredentials(username);
+
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error || !data.user || !data.session) {
+    console.error("Signup error:", error ?? "Email confirmation is enabled — disable it in Supabase Dashboard → Authentication → Email");
     return null;
   }
-
-  const username = generateUsername();
 
   const { error: profileError } = await supabase
     .from("profiles")
