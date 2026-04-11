@@ -63,7 +63,7 @@ export default function GettingStartedPage() {
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-bold hover:text-brand-600 transition"
+            className="text-xl font-bold hover:text-dpink-500 transition"
           >
             MxMe
           </button>
@@ -88,7 +88,7 @@ export default function GettingStartedPage() {
               key={step.number}
               className="flex gap-4 p-4 rounded-xl border border-gray-200 bg-white"
             >
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-bv-100 text-bv-700 flex items-center justify-center font-bold text-lg">
                 {step.number}
               </div>
               <div>
@@ -112,11 +112,11 @@ export default function GettingStartedPage() {
           ))}
         </div>
 
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8">
-          <h4 className="font-semibold text-amber-800">
+        <div className="bg-bamber-50 border border-bamber-200 rounded-xl p-6 mb-8">
+          <h4 className="font-semibold text-bamber-800">
             How the statistics work
           </h4>
-          <p className="text-sm text-amber-700 mt-2">
+          <p className="text-sm text-bamber-700 mt-2">
             MxMe uses a Welch&apos;s t-test to compare your baseline and
             intervention phases, along with an e-value to assess how robust the
             finding is to unmeasured confounders. In plain English: we check

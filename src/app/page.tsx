@@ -46,9 +46,9 @@ export default function LandingPage() {
   }
 
   const statusColors: Record<string, string> = {
-    baseline: "bg-blue-100 text-blue-700",
-    intervention: "bg-amber-100 text-amber-700",
-    complete: "bg-green-100 text-green-700",
+    baseline: "bg-bv-100 text-bv-700",
+    intervention: "bg-dpink-100 text-dpink-700",
+    complete: "bg-bv-100 text-bv-700",
   };
 
   return (
@@ -62,7 +62,7 @@ export default function LandingPage() {
             </span>
             <button
               onClick={() => router.push("/getting-started")}
-              className="text-sm text-brand-600 hover:text-brand-700"
+              className="text-sm text-dpink-500 hover:text-dpink-600"
             >
               Getting Started
             </button>
@@ -115,7 +115,7 @@ export default function LandingPage() {
               <button
                 key={study.id}
                 onClick={() => router.push(`/study/${study.id}`)}
-                className="text-left p-4 rounded-xl border border-gray-200 hover:border-brand-300 hover:shadow-md transition bg-white"
+                className="text-left p-4 rounded-xl border border-gray-200 hover:border-bv-300 hover:shadow-md transition bg-white"
               >
                 <div className="flex items-start justify-between">
                   <h3 className="font-semibold truncate pr-2">{study.title}</h3>

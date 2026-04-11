@@ -98,7 +98,6 @@ export default function StudyPage() {
           intervention_mean: result.intervention_mean,
           baseline_n: result.baseline_n,
           intervention_n: result.intervention_n,
-          p_value: result.p_value,
           outcome_field: primaryField.name,
         },
       };
@@ -142,9 +141,9 @@ export default function StudyPage() {
   const interventionCount = entries.filter((e) => e.phase === "intervention").length;
 
   const verdictColors: Record<string, { bg: string; text: string; border: string }> = {
-    likely_helping: { bg: "bg-green-50", text: "text-green-800", border: "border-green-200" },
+    likely_helping: { bg: "bg-brand-50", text: "text-brand-800", border: "border-brand-200" },
     no_signal: { bg: "bg-gray-50", text: "text-gray-800", border: "border-gray-200" },
-    likely_not_helping: { bg: "bg-red-50", text: "text-red-800", border: "border-red-200" },
+    likely_not_helping: { bg: "bg-dpink-50", text: "text-dpink-800", border: "border-dpink-200" },
   };
 
   const verdictLabels: Record<string, string> = {
@@ -159,7 +158,7 @@ export default function StudyPage() {
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-bold hover:text-brand-600 transition"
+            className="text-xl font-bold hover:text-dpink-500 transition"
           >
             MxMe
           </button>
@@ -167,7 +166,7 @@ export default function StudyPage() {
             {study.status === "baseline" && (
               <button
                 onClick={() => handlePhaseChange("intervention")}
-                className="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-sm font-medium hover:bg-amber-600 transition"
+                className="px-3 py-1.5 rounded-lg bg-dpink-500 text-white text-sm font-medium hover:bg-dpink-600 transition"
               >
                 Start Intervention
               </button>
@@ -175,7 +174,7 @@ export default function StudyPage() {
             {study.status === "intervention" && (
               <button
                 onClick={() => handlePhaseChange("complete")}
-                className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition"
+                className="px-3 py-1.5 rounded-lg bg-bv-500 text-white text-sm font-medium hover:bg-bv-600 transition"
               >
                 Complete Study
               </button>
@@ -192,10 +191,10 @@ export default function StudyPage() {
             <span
               className={`text-xs px-2 py-0.5 rounded-full ${
                 study.status === "baseline"
-                  ? "bg-blue-100 text-blue-700"
+                  ? "bg-bv-100 text-bv-700"
                   : study.status === "intervention"
-                    ? "bg-amber-100 text-amber-700"
-                    : "bg-green-100 text-green-700"
+                    ? "bg-dpink-100 text-dpink-700"
+                    : "bg-brand-100 text-brand-700"
               }`}
             >
               {study.status}
@@ -215,17 +214,17 @@ export default function StudyPage() {
           <div className="flex items-center gap-4">
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "baseline" ? "bg-blue-500" : "bg-blue-200"
+                study.status === "baseline" ? "bg-bv-300" : "bg-bv-100"
               }`}
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "intervention" ? "bg-amber-500" : "bg-gray-200"
+                study.status === "intervention" ? "bg-dpink-500" : "bg-gray-200"
               }`}
             />
             <div
               className={`flex-1 h-2 rounded-full ${
-                study.status === "complete" ? "bg-green-500" : "bg-gray-200"
+                study.status === "complete" ? "bg-bv-500" : "bg-gray-200"
               }`}
             />
           </div>
@@ -235,7 +234,7 @@ export default function StudyPage() {
             <span>Complete</span>
           </div>
           {study.status === "baseline" && baselineCount < 14 && (
-            <p className="text-xs text-blue-600 mt-2">
+            <p className="text-xs text-bv-500 mt-2">
               {14 - baselineCount} more days recommended before starting
               intervention (minimum: {Math.max(0, 7 - baselineCount)})
             </p>
@@ -304,7 +303,7 @@ export default function StudyPage() {
                 Log Today
               </button>
             ) : (
-              <div className="p-6 rounded-xl border border-brand-200 bg-white">
+              <div className="p-6 rounded-xl border border-bv-200 bg-white">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold">Log Entry</h3>
                   <button
@@ -351,7 +350,7 @@ export default function StudyPage() {
                             }
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === true
-                                ? "bg-brand-100 border-brand-300 text-brand-800"
+                                ? "bg-bv-100 border-bv-300 text-bv-800"
                                 : "border-gray-200 hover:border-gray-400"
                             }`}
                           >
@@ -366,7 +365,7 @@ export default function StudyPage() {
                             }
                             className={`px-4 py-1.5 rounded-lg text-sm border transition ${
                               formData[field.name] === false
-                                ? "bg-brand-100 border-brand-300 text-brand-800"
+                                ? "bg-bv-100 border-bv-300 text-bv-800"
                                 : "border-gray-200 hover:border-gray-400"
                             }`}
                           >
@@ -408,7 +407,7 @@ export default function StudyPage() {
                 <button
                   onClick={handleSaveEntry}
                   disabled={saving}
-                  className="w-full mt-4 py-2 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
+                  className="w-full mt-4 py-2 px-4 rounded-lg bg-dpink-500 text-white font-medium hover:bg-dpink-600 transition disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Entry"}
                 </button>
@@ -449,8 +448,8 @@ export default function StudyPage() {
                       key={entry.id}
                       className={`border-b ${
                         entry.phase === "baseline"
-                          ? "bg-blue-50/30"
-                          : "bg-amber-50/30"
+                          ? "bg-bv-50/30"
+                          : "bg-dpink-50/30"
                       }`}
                     >
                       <td className="py-2 pr-4">{entry.date}</td>
@@ -458,8 +457,8 @@ export default function StudyPage() {
                         <span
                           className={`text-xs px-2 py-0.5 rounded-full ${
                             entry.phase === "baseline"
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-amber-100 text-amber-700"
+                              ? "bg-bv-100 text-bv-700"
+                              : "bg-dpink-100 text-dpink-700"
                           }`}
                         >
                           {entry.phase}
@@ -475,7 +474,7 @@ export default function StudyPage() {
                       <td className="py-2 text-right">
                         <button
                           onClick={() => openEditForm(entry)}
-                          className="text-xs text-brand-600 hover:text-brand-700"
+                          className="text-xs text-dpink-500 hover:text-dpink-600"
                         >
                           Edit
                         </button>

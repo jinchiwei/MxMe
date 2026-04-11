@@ -112,23 +112,23 @@ export default function LoginPage() {
 
         {mode === "signup" && (
           <div className="space-y-6">
-            <div className="bg-brand-50 border border-brand-200 rounded-lg p-4">
-              <p className="text-sm font-medium text-brand-800">
+            <div className="bg-bv-50 border border-bv-200 rounded-lg p-4">
+              <p className="text-sm font-medium text-bv-800">
                 Your username:
               </p>
-              <p className="text-2xl font-mono font-bold text-brand-900 mt-1">
+              <p className="text-2xl font-mono font-bold text-bv-700 mt-1">
                 {username}
               </p>
             </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-              <p className="text-sm text-amber-800">
+            <div className="bg-bamber-50 border border-bamber-200 rounded-lg p-4">
+              <p className="text-sm text-bamber-800">
                 <strong>Save this username!</strong> There is no account recovery.
                 Write it down or screenshot this page.
               </p>
             </div>
             <button
               onClick={handleContinue}
-              className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition"
+              className="w-full py-3 px-4 rounded-lg bg-dpink-500 text-white font-medium hover:bg-dpink-600 transition"
             >
               I saved it. Let&apos;s go!
             </button>
@@ -150,17 +150,17 @@ export default function LoginPage() {
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="e.g. swift-falcon-4821"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bv-500 focus:border-transparent"
                 onKeyDown={(e) => e.key === "Enter" && handleLogin()}
               />
             </div>
             {error && (
-              <p className="text-sm text-red-600">{error}</p>
+              <p className="text-sm text-dpink-600">{error}</p>
             )}
             <button
               onClick={handleLogin}
               disabled={loading || !loginUsername.trim()}
-              className="w-full py-3 px-4 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-lg bg-dpink-500 text-white font-medium hover:bg-dpink-600 transition disabled:opacity-50"
             >
               {loading ? "Logging in..." : "Log In"}
             </button>
