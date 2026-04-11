@@ -145,6 +145,16 @@ create policy "Users can update own entries"
     )
   );
 
+create policy "Users can delete own entries"
+  on public.entries for delete
+  using (
+    exists (
+      select 1 from public.studies
+      where studies.id = entries.study_id
+      and studies.user_id = auth.uid()
+    )
+  );
+
 -- Verdicts: access via study ownership
 create policy "Users can view own verdicts"
   on public.verdicts for select
